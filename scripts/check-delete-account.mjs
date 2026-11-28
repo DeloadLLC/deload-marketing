@@ -67,17 +67,23 @@ const REQUIRED = [
   // Coaches: in the app, or by email; done within 30 days.
   "In the Deload Coach app",
   "Open More.",
+  // A coach with no plan has the same button on the screen they see (review I1).
+  "With no active plan, use the screen you see after signing in.",
   "deload@deloadfit.com",
   "within 30 days",
+  // Any other member blocks the erase, not only coaches (review M6).
+  "a business with other members",
   // What happens.
   "What's deleted",
   "What's kept",
   "tax and accounting",
   "Deleted athlete",
   "35 days",
-  "as our Privacy Policy describes",
+  // No period the privacy page doesn't give: the lawyer supplies it (review M5).
+  "We keep these records only as long as tax, accounting and legal obligations require.",
 ];
 for (const s of REQUIRED) if (!main.includes(s)) failures.push(`${PAGE}: missing "${s}"`);
+if (/other coaches belong to/.test(main)) failures.push(`${PAGE}: "other coaches" is narrower than the rule (any other member blocks the erase)`);
 if (!/href="mailto:deload@deloadfit\.com/.test(html)) failures.push(`${PAGE}: no mailto link to deload@deloadfit.com`);
 if (!/<title>Delete your account \| Deload<\/title>/.test(html)) failures.push(`${PAGE}: the title isn't "Delete your account | Deload"`);
 if (/name="robots" content="noindex/.test(html)) failures.push(`${PAGE}: must be indexable (it's the URL the stores link)`);

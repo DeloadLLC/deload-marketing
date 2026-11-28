@@ -11,7 +11,8 @@
 // 30 days), and the privacy page (deload-coach-ui src/pages/privacy.tsx: 30
 // days to close an account, invoices kept for tax and accounting, backups
 // on a 35-day cycle, AI providers up to 30 days). Where the privacy page is
-// silent (how long kept records stay) the page says so and points to it.
+// silent (how long kept records stay) the page gives no period: "only as long
+// as tax, accounting and legal obligations require" until the lawyer gives one.
 // scripts/check-delete-account.mjs checks the built page.
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
@@ -80,7 +81,7 @@ const fine = "text-[0.9375rem] text-muted";
         <div>
           <h3 class={h3}>In the Deload Coach app</h3>
           <ol class={steps}>
-            <li>Open More.</li>
+            <li>Open More. With no active plan, use the screen you see after signing in.</li>
             <li>Tap Delete my account.</li>
             <li>Type DELETE, then tap Delete my account. That sends us your request.</li>
           </ol>
@@ -93,7 +94,7 @@ const fine = "text-[0.9375rem] text-muted";
         </div>
         <p>
           We delete a coach's account within <span class="num">30</span> days of the request and email you when it's done.
-          If you own a business that other coaches belong to, we'll ask you to hand it to one of them first.
+          If you own a business with other members, we'll ask you to hand it to one of them first.
         </p>
       </div>
     </div>
@@ -141,7 +142,7 @@ const fine = "text-[0.9375rem] text-muted";
           <li>Our security log of what was done on the account, including its deletion.</li>
         </ul>
         <p>
-          We keep these records for as long as our Privacy Policy describes. Copies in our backups are gone within <span class="num">35</span> days.
+          We keep these records only as long as tax, accounting and legal obligations require. Copies in our backups are gone within <span class="num">35</span> days.
           AI providers that processed your data for Deload keep it for a limited time, typically up to <span class="num">30</span> days, as our Privacy Policy describes.
         </p>
       </div>
