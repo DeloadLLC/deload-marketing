@@ -18,3 +18,7 @@ Full vision: `deload-backend/docs/project-vision.md` (sibling repo). Short versi
 - **CTA target:** coach signup in the coach UI (`deload-coach-ui`).
 - **Prioritization test:** does this get a real coach to pay for Deload sooner?
   If not, it's post-MVP.
+
+## Design
+
+- **Design system:** `deload-shared/design-system/` (sibling repo): read its `README.md` and `tokens.json` before any UI work, with this app's `DESIGN.md` and `PRODUCT.md`.
