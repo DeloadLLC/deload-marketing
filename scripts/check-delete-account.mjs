@@ -80,7 +80,8 @@ const REQUIRED = [
   "Deleted athlete",
   "35 days",
   // No period the privacy page doesn't give: the lawyer supplies it (review M5).
-  "We keep these records only as long as tax, accounting and legal obligations require.",
+  "We keep the payment, invoice, purchase, subscription and AI-usage records only as long as tax, accounting and legal obligations require.",
+  "What a coach wrote stays in that coach's account.",
 ];
 for (const s of REQUIRED) if (!main.includes(s)) failures.push(`${PAGE}: missing "${s}"`);
 if (/other coaches belong to/.test(main)) failures.push(`${PAGE}: "other coaches" is narrower than the rule (any other member blocks the erase)`);
