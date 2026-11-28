@@ -54,6 +54,12 @@ export const OFFER_LINE = IS_OPEN
 export const PRIVACY_URL = `${trimmedAppUrl}/privacy`;
 export const TERMS_URL = `${trimmedAppUrl}/terms`;
 
+// Account deletion (/delete-account, the page the app stores link; native
+// apps plan Task 41). Athletes can delete on the web too: the athlete app's
+// Profile, under Your data. The support address is the founder's (28 Nov).
+export const ATHLETE_PROFILE_URL = `${trimmedAppUrl}/athlete-ui/profile`;
+export const SUPPORT_EMAIL = "deload@deloadfit.com";
+
 // Prices stay hidden during the private beta (founder, 2026-10-19). The tier
 // data below is kept for when they're published: PUBLIC_SHOW_PRICES=1. Open
 // sign-up always shows them: a free trial needs a price to go with it.

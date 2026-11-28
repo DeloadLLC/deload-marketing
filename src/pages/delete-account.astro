@@ -1,0 +1,163 @@
+---
+// Account deletion: the public page Google Play asks for (the app's and the
+// developer's names, how to ask for deletion, what's deleted and kept, and
+// for how long), linked from the footer beside Privacy and from both apps'
+// store entries (native apps plan Task 41).
+//
+// What it says is only what the product does: the athlete's delete
+// (DELETE /me/account, the erase in deload-backend src/lib/accountData.ts:
+// USER_ID_COLUMN_POLICIES and ATHLETE_LINK_CHILD_POLICIES), the coach's
+// request (POST /me/account/deletion-request, finished by an operator within
+// 30 days), and the privacy page (deload-coach-ui src/pages/privacy.tsx: 30
+// days to close an account, invoices kept for tax and accounting, backups
+// on a 35-day cycle, AI providers up to 30 days). Where the privacy page is
+// silent (how long kept records stay) the page gives no period: "only as long
+// as tax, accounting and legal obligations require" until the lawyer gives one.
+// scripts/check-delete-account.mjs checks the built page.
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import { ATHLETE_PROFILE_URL, PRIVACY_URL, SUPPORT_EMAIL } from "../config";
+
+const mailto = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Delete my account")}`;
+const updated = "28 November 2026";
+
+const row = "grid gap-6 border-t border-rule py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-12 md:py-14";
+// The type ramp (DESIGN.md): section heads at Title (.h3, 22px), their parts at the lede size.
+const h2 = "h3 text-ink";
+const h3 = "text-[1.0625rem] font-semibold leading-snug text-ink";
+const body = "max-w-prose space-y-8 text-[1.0625rem] leading-relaxed text-ink";
+const steps = "mt-3 list-decimal space-y-2 pl-6 marker:font-mono marker:text-muted";
+const list = "mt-3 space-y-2";
+const fine = "text-[0.9375rem] text-muted";
+---
+<Layout
+  title="Delete your account"
+  description="How to delete your account in Deload Athlete or Deload Coach, the apps from Deload LLC, and what happens to your data."
+  hideFooterCta
+>
+  <PageHero
+    title="Delete your account"
+    intro="How to delete your account in Deload Athlete or Deload Coach, the apps from Deload LLC, and what happens to your data when you do."
+    wide
+  />
+
+  <section class="wrap pb-24">
+    <div class={row} id="athletes">
+      <div>
+        <h2 class={h2}>If you're an athlete</h2>
+        <p class={`mt-3 ${fine}`}>The Deload Athlete app, or Deload on the web.</p>
+      </div>
+      <div class={body}>
+        <div>
+          <h3 class={h3}>In the Deload Athlete app</h3>
+          <ol class={steps}>
+            <li>Open Profile.</li>
+            <li>Tap Delete my account.</li>
+            <li>Type DELETE, then tap Delete my account.</li>
+          </ol>
+          <p class="mt-3">Your account is deleted straight away, and the app signs you out.</p>
+        </div>
+        <div>
+          <h3 class={h3}>On the web</h3>
+          <ol class={steps}>
+            <li>Sign in to <a class="link" href={ATHLETE_PROFILE_URL}>Deload on the web</a> and open Profile.</li>
+            <li>Under Your data, choose Delete my account.</li>
+            <li>Type DELETE, then choose Delete my account.</li>
+          </ol>
+        </div>
+        <p class={fine}>
+          Pay for a subscription through the App Store or Google Play? Deleting your account doesn't cancel it.
+          Cancel it in your App Store or Google Play subscriptions. The app shows you where before it deletes anything.
+        </p>
+      </div>
+    </div>
+
+    <div class={row} id="coaches">
+      <div>
+        <h2 class={h2}>If you're a coach</h2>
+        <p class={`mt-3 ${fine}`}>The Deload Coach app, or email.</p>
+      </div>
+      <div class={body}>
+        <div>
+          <h3 class={h3}>In the Deload Coach app</h3>
+          <ol class={steps}>
+            <li>Open More. With no active plan, use the screen you see after signing in.</li>
+            <li>Tap Delete my account.</li>
+            <li>Type DELETE, then tap Delete my account. That sends us your request.</li>
+          </ol>
+        </div>
+        <div>
+          <h3 class={h3}>By email</h3>
+          <p class="mt-3">
+            Email <a class="link" href={mailto}>{SUPPORT_EMAIL}</a> from the address you sign in with, and ask us to delete your account.
+          </p>
+        </div>
+        <p>
+          We delete a coach's account within <span class="num">30</span> days of the request and email you when it's done.
+          If you own a business with other members, we'll ask you to hand it to one of them first.
+        </p>
+      </div>
+    </div>
+
+    <div class={row} id="deleted">
+      <div>
+        <h2 class={h2}>What's deleted</h2>
+      </div>
+      <div class={body}>
+        <div>
+          <h3 class={h3}>An athlete's account</h3>
+          <ul class={list}>
+            <li>Your account and your sign-in.</li>
+            <li>Everything you logged: sessions and sets, PRs, body measurements and health answers.</li>
+            <li>The files and videos you uploaded, and the messages you sent.</li>
+            <li>Your settings and notifications.</li>
+          </ul>
+          <p class="mt-3">Your coach's list shows “Deleted athlete” where you were.</p>
+        </div>
+        <div>
+          <h3 class={h3}>A coach's account</h3>
+          <ul class={list}>
+            <li>Your account and your sign-in.</li>
+            <li>Your programs, your notes and your messages with athletes.</li>
+            <li>Your athletes' places on your roster. Your athletes keep their own accounts and the sessions they logged. Only your notes on them go.</li>
+            <li>A business you own on your own, with its data.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class={row} id="kept">
+      <div>
+        <h2 class={h2}>What's kept</h2>
+      </div>
+      <div class={body}>
+        <ul class={list}>
+          <li>
+            Records we have to keep for tax and accounting: payments, invoices, purchases, subscriptions and AI usage.
+            Where you paid a coach or signed a waiver with them, your name stays on those records.
+          </li>
+          <li>What a coach wrote for you stays with your coach: the programs, their notes and decisions, and the messages they sent you.</li>
+          <li>A program a coach sold on the marketplace, where a buyer's purchase still needs it.</li>
+          <li>A team's record that you left it, if you coached in someone else's business.</li>
+          <li>Our security log of what was done on the account, including its deletion.</li>
+        </ul>
+        <p>
+          We keep the payment, invoice, purchase, subscription and AI-usage records only as long as tax, accounting and legal obligations require. What a coach wrote stays in that coach's account. Copies in our backups are gone within <span class="num">35</span> days.
+          AI providers that processed your data for Deload keep it for a limited time, typically up to <span class="num">30</span> days, as our Privacy Policy describes.
+        </p>
+      </div>
+    </div>
+
+    <div class={row} id="questions">
+      <div>
+        <h2 class={h2}>Questions</h2>
+      </div>
+      <div class={body}>
+        <p>
+          Email <a class="link" href={mailto}>{SUPPORT_EMAIL}</a>. Our <a class="link" href={PRIVACY_URL}>Privacy Policy</a> says what we collect and why.
+        </p>
+        <p class={fine}>Deload LLC. Last updated {updated}.</p>
+      </div>
+    </div>
+  </section>
+</Layout>
