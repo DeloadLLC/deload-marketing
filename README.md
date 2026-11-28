@@ -35,6 +35,12 @@ pnpm run typecheck
 `/privacy` and `/terms` forward to the app's legal pages
 (`PUBLIC_APP_URL/privacy`, `/terms`), which are the one maintained copy.
 
+`/delete-account` is the account deletion page the app stores link (Google
+Play asks for one): how to delete in Deload Athlete and Deload Coach, and
+what's deleted and kept, from the backend's erase and the privacy page. The
+footer links it beside Privacy. After `pnpm build`,
+`node scripts/check-delete-account.mjs` checks its copy and the footer link.
+
 ## Private beta (2026-10-19)
 
 - Every sign-up button reads **Join Waitlist** and goes to `/beta`. Its form
