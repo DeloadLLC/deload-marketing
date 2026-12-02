@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Second-opinion reviewer: quiet, never blocks a merge. Rules come from CLAUDE.md
+# (auto-detected as a code guideline: https://docs.coderabbit.ai/knowledge-base/code-guidelines.md).
+language: en-US
+reviews:
+  profile: quiet
+  poem: false
+  in_progress_fortune: false
+  collapse_walkthrough: true
+  sequence_diagrams: false
+  estimate_code_review_effort: false
+  related_issues: false
+  related_prs: false
+  suggested_labels: false
+  suggested_reviewers: false
+  review_details: false
+  fail_commit_status: false
+  auto_approvals:
+    enabled: false
+  pre_merge_checks:
+    title:
+      mode: "off"
+    description:
+      mode: "off"
+    issue_assessment:
+      mode: "off"
+  slop_detection:
+    enabled: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - "^staging$"
+      - "^main$"
+  path_filters:
+    - "!**/pnpm-lock.yaml"
+    - "!**/package-lock.json"
+    - "!**/yarn.lock"
+    - "!**/dist/**"
+    - "!**/build/**"
+    - "!**/coverage/**"
+    - "!**/*.min.*"
+    - "!.claude/**"
+    - "!.hallmark/**"
+    - "!public/**"
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "CLAUDE.md"
