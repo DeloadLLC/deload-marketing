@@ -1,3 +1,18 @@
+/* Hallmark · shape: Workbench (draw 223cbd swapped from Marquee Hero: the product needs explaining in seconds) · genre: modern-minimal · theme: brand (by request: the founder kept palette A) · redesign: full · job: sign up
+ * paper: oklch(96.6% 0.007 80) · accent: oklch(52% 0.06 145) sage, clay oklch(62% 0.1 50) for strikes only · display: Geist · body: Geist · hero: Stage (/), Banner (/pricing), Form (/beta, /landing-page) · nav: kept (mega-menu bar) · footer: kept (index columns, a real sitemap) · signature: the program calendar a brief produced, shown as the hero
+ * axes: light/grotesk-sans/chromatic-green · posture: Restrained · contrast: pass · fold: pass · imagery: screenshots 7 (staging captures, public/images/product) · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, the argument is "the AI drafts, you coach"; led with the calendar a brief produced instead of a claim about evenings */
+/* Hallmark · waive 65 · cream paper and clay strike are the brand's own tokens, shared with the coach and athlete apps · the founder kept palette A for Deload */
+/* Hallmark · dropped the Sunday 9:40 band, the Build/Run/Ship pillars, "The hours that don't show up on a roster", "Not a workout app pretending to coach" · the founder asked to cut what the product cannot show today */
+/* Hallmark · waive 59 · pricing: 73px from the Individuals and Teams switch to the tiers · the switch belongs to the tiers it changes, so they sit as one pricing block */
+/* Hallmark · waive 44c · pricing is a Banner (the tiers start at 359px) and the waitlist form runs past 900px on /beta · on pricing the tiers are the reason to come; the waitlist form keeps every field the beta list needs */
+/* Hallmark · waive 79 · home: the calendar capture runs from 220px to 745px beside the head; the 212px is measured under the shorter text column · the program calendar is the hero, not the copy */
+/* Hallmark · dismissed 49 · the Founders Rate button label sits in .btn, which sets white-space: nowrap */
+/* Hallmark · dismissed 77 · pricing, /beta and /landing-page are a price table and two waitlist forms, not long pages; four and three sections is their job */
+/* Hallmark · dismissed F1 · the straight quotes it found are in Astro expressions and attribute values, not in prose */
+/* Hallmark · dismissed F20 · the /beta form spans both rows beside the head and the perks, so the third item is not an orphan */
+/* Hallmark · dropped the Book a demo buttons on home, pricing, the header and the footer band · every call to action goes to coach sign-up (founder, 2026-11-14) */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -36,7 +51,27 @@
     --c-on-field: 247 244 239;
     --c-on-field-muted: 201 217 202;
 
+    /* Type: Geist for words, Geist Mono for real numbers, Space Grotesk for the logo only */
+    --font-sans: Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-logo: "Space Grotesk", Geist, sans-serif;
+    /* The monogram as supplied: the same cream tile and dark "d" in both themes */
+    --logo-tile: #F7F4EF;
+    --logo-ink: #14161A;
+    /* The one shadow: things that float (the mega-menu panels) */
+    --shadow-menu: 0 18px 40px -20px rgb(0 0 0 / 0.25);
+
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Hallmark's spacing scale and section rhythm (2026-11-14 redesign) */
+    --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px;
+    --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+    --gap-columns: 32px;
+    --gutter: 40px;
+    --section-gap-s: 120px; --section-gap: 144px;
+    /* Radii: a screenshot's frame, and the colour bands */
+    --radius-shot: 14px;
+    --radius-band: 20px;
     color-scheme: light;
   }
 
@@ -61,6 +96,14 @@
     }
   }
 
+  @media (max-width: 60rem) {
+    :root { --section-gap-s: 80px; --section-gap: 96px; --gutter: 32px; }
+  }
+  @media (max-width: 40rem) {
+    :root { --section-gap-s: 64px; --section-gap: 72px; --gap-columns: 16px; --radius-shot: 10px; --gutter: 16px; }
+  }
+
+  html, body { overflow-x: clip; }
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
@@ -68,7 +111,7 @@
     scrollbar-color: rgb(var(--c-faint) / 0.6) transparent;
   }
   body {
-    font-family: Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
@@ -77,6 +120,8 @@
   h1, h2, h3, h4 {
     letter-spacing: -0.02em;
     text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
   }
   p { text-wrap: pretty; }
   ::selection {
@@ -86,7 +131,6 @@
   :focus-visible {
     outline: 2px solid rgb(var(--c-sage));
     outline-offset: 3px;
-    border-radius: 6px;
   }
   input, textarea, select { caret-color: rgb(var(--c-clay)); }
   input::placeholder, textarea::placeholder { color: rgb(var(--c-muted)); opacity: 1; }
@@ -98,10 +142,15 @@
     width: 100%;
     max-width: 78rem;
     margin-inline: auto;
-    padding-inline: clamp(16px, 4vw, 40px);
+    padding-inline: var(--gutter);
   }
 
   /* Type */
+  /* Display heads never push the page wider than the phone. */
+  .display, .display-sm, .h2 {
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
   .display {
     font-size: clamp(2.6rem, 1.2rem + 5.4vw, 4.75rem);
     line-height: 0.98;
@@ -147,7 +196,7 @@
     letter-spacing: 0;
   }
   .num {
-    font-family: "Geist Mono", ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
   }
@@ -159,7 +208,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: var(--space-xs);
     min-height: 44px;
     padding: 0 1.05rem;
     border-radius: 10px;
@@ -186,7 +235,7 @@
     border-color: transparent;
     background: transparent;
     color: rgb(var(--c-muted));
-    padding-inline: 0.5rem;
+    padding-inline: var(--space-xs);
   }
   .btn-quiet:hover { color: rgb(var(--c-ink)); border-color: transparent; }
   .btn-lg { min-height: 52px; padding: 0 1.35rem; font-size: 1rem; border-radius: 12px; }
@@ -210,27 +259,33 @@
     text-decoration: none;
   }
 
-  /* "Coming soon" tag */
+  /* /beta and /landing-page: the head, the form, then the rest on phones; from
+     60rem the head and the rest on the left, the form beside them. */
+  .form-page { display: grid; gap: var(--space-xl); align-items: start; }
+  @media (min-width: 60rem) {
+    .form-page {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      column-gap: var(--space-2xl);
+      row-gap: var(--space-xl);
+    }
+    .fp-head { grid-column: 1; grid-row: 1; }
+    .fp-form { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: var(--space-xl); }
+    .fp-more { grid-column: 1; grid-row: 2; }
+  }
+
+  /* "Coming soon" tag: words in a hairline pill, no dot */
   .soon {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
     white-space: nowrap;
     border: 1px solid rgb(var(--c-rule));
     border-radius: 999px;
-    padding: 0.1rem 0.5rem;
+    padding: var(--space-3xs) var(--space-xs);
     font-size: 0.75rem;
     font-weight: 500;
     line-height: 1.5;
     color: rgb(var(--c-muted));
     vertical-align: middle;
-  }
-  .soon::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: rgb(var(--c-clay));
   }
 
   /* Fields of colour. .ink-field swaps ink and page, so an ink band on a light page
@@ -259,25 +314,27 @@
   }
   .rows > *:last-child { border-bottom: 1px solid rgb(var(--c-rule)); }
 
-  /* Form controls (waitlist, demo and contact forms) */
+  /* Form controls (waitlist, demo and contact forms). The edge is the muted
+     ink (about 5:1 on the card, light and dark); focus is a solid 2px outline
+     that appears at once (founder, 2026-11-12). */
   .field-input {
     display: block;
     width: 100%;
     margin-top: 0.4rem;
     min-height: 44px;
     border-radius: 10px;
-    border: 1px solid rgb(var(--c-rule));
+    border: 1px solid rgb(var(--c-muted));
     background: rgb(var(--c-surface));
     color: rgb(var(--c-ink));
     padding: 0.6rem 0.8rem;
     font-size: 1rem;
-    transition: border-color 160ms, box-shadow 160ms;
+    transition: none;
   }
-  .field-input:hover { border-color: rgb(var(--c-ink) / 0.3); }
-  .field-input:focus {
-    outline: none;
+  .field-input:hover { border-color: rgb(var(--c-ink)); }
+  .field-input:focus-visible {
+    outline: 2px solid rgb(var(--c-sage));
+    outline-offset: 2px;
     border-color: rgb(var(--c-ink));
-    box-shadow: 0 0 0 3px rgb(var(--c-sage) / 0.25);
   }
 
   /* The struck-through tool names: the strike is drawn as it scrolls in. */
@@ -302,10 +359,6 @@
     transition: transform 700ms var(--ease-out);
   }
   .js .is-in .strike::after { transform: scaleX(1); }
-  .js .is-in li:nth-child(2) .strike::after { transition-delay: 120ms; }
-  .js .is-in li:nth-child(3) .strike::after { transition-delay: 240ms; }
-  .js .is-in li:nth-child(4) .strike::after { transition-delay: 360ms; }
-  .js .is-in li:nth-child(5) .strike::after { transition-delay: 480ms; }
 
   /* The week rail in the Sunday band */
   .week-fill {

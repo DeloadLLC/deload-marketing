@@ -38,6 +38,15 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # The copy the stores and the home story depend on (NA-41 review M4):
+      # the account deletion page the app stores link, and the home page's
+      # approved lines. Both read the build above (waitlist mode).
+      - name: Check the deletion page's copy
+        run: node scripts/check-delete-account.mjs
+
+      - name: Check the home page's copy
+        run: node scripts/check-home-copy.mjs
+
   # Deploys wait for CI (2026-11-05): the deploy workflows are called from
   # here, after the checks above pass for this push, and deploy exactly this
   # commit. Pull requests never deploy. (A workflow_run trigger would only
