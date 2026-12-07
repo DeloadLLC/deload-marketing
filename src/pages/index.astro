@@ -4,6 +4,7 @@ import Shot from "../components/Shot.astro";
 import Testimonials from "../components/Testimonials.astro";
 import { OFFER_LINE, PRIMARY_CTA, SITE_DESCRIPTION } from "../config";
 
+// Founder copy pass, 7 Dec 2026: 'enjoy coaching' framing to match the store listings.
 // Home as one story (founder-approved copy, 15 Nov 2026; spec:
 // docs/superpowers/specs/2026-11-15-home-story-design.md): the opening, the
 // coach's week, time back, clients who stay, room to grow, the founder, and
@@ -37,8 +38,8 @@ const athleteShots = [
        calendar beside it. -->
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-text">
-      <h1 id="hero-title" class="hero-head text-ink"><span class="block">You got into this to coach.</span> <span class="block">Not to spend your nights writing programs and answering texts.</span></h1>
-      <p class="lede mt-6">Deload writes the first draft of every program, keeps your athletes on track between sessions, and gives your whole team one place to work. You get your evenings back, and your clients stick around.</p>
+      <h1 id="hero-title" class="hero-head text-ink"><span class="block">You got into this to enjoy coaching.</span> <span class="block">Not to spend your nights writing programs and answering texts.</span></h1>
+      <p class="lede mt-6">Deload writes the first draft of every program, keeps your athletes on track between sessions, and gives your whole team one place to work. You get your evenings back, and your clients stick around. Coaching gets to be the fun part again.</p>
       <div class="mt-8">
         <a href={PRIMARY_CTA.href} class="btn btn-pri btn-lg">{PRIMARY_CTA.label}</a>
       </div>
@@ -197,7 +198,7 @@ const athleteShots = [
   <!-- 7. Close: the one action again -->
   <section class="wrap pb-16 md:pb-24" aria-labelledby="close-title">
     <div class="ink-field close">
-      <h2 id="close-title" class="display text-ink">Get your Sunday back.</h2>
+      <h2 id="close-title" class="display text-ink">Get your Sunday back. Enjoy coaching again.</h2>
       <div class="close-act">
         <p class="max-w-[40ch] text-[1.0625rem] text-muted">{OFFER_LINE}</p>
         <a href={PRIMARY_CTA.href} class="btn btn-pri btn-lg">{PRIMARY_CTA.label}</a>
