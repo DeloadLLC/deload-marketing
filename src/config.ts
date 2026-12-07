@@ -72,10 +72,10 @@ export const TURNSTILE_SITE_KEY =
 export const SITE_NAME = "Deload";
 
 // Repositioned per request: lead with "all-in-one" instead of "for serious coaches".
-export const SITE_TAGLINE = "The all-in-one AI coaching platform";
+export const SITE_TAGLINE = "Making Coaching Enjoyable";
 
 export const SITE_DESCRIPTION =
-  "Deload writes your programs in your style, keeps your athletes on track between sessions, and gives your team one place to work. Free for your athletes.";
+  "Enjoy coaching again. Deload writes your programs in your style and keeps your athletes on track between sessions. Free for your athletes.";
 
 // ---------------------------------------------------------------------------
 // Information architecture / navigation

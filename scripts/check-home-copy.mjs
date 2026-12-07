@@ -60,8 +60,8 @@ const COMING_SOON = "Booking, billing your clients and intake forms are on the w
 // Every approved line on the home page, in page order (copy doc, 15 Nov).
 const REQUIRED_HOME = [
   // 1. Opening
-  "You got into this to coach. Not to spend your nights writing programs and answering texts.",
-  "Deload writes the first draft of every program, keeps your athletes on track between sessions, and gives your whole team one place to work. You get your evenings back, and your clients stick around.",
+  "You got into this to enjoy coaching. Not to spend your nights writing programs and answering texts.",
+  "Deload writes the first draft of every program, keeps your athletes on track between sessions, and gives your whole team one place to work. You get your evenings back, and your clients stick around. Coaching gets to be the fun part again.",
   // 2. Their week
   "Sound familiar?",
   "Sunday night, you're writing next week's programs. Monday, you're answering the same texts you answered last week. Somewhere in between, a client stops showing up and you don't notice until they've gone. You're good at coaching. It's everything around it that wears you down.",
@@ -95,7 +95,7 @@ const REQUIRED_HOME = [
   "I tried using AI for my own programming, and it worked. Turning that draft into something you can actually run on the gym floor took an enormous amount of work. That work is Deload.",
   "Read the full story",
   // 7. Close
-  "Get your Sunday back.",
+  "Get your Sunday back. Enjoy coaching again.",
 ];
 
 const REQUIRED_FAQ = [
