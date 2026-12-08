@@ -78,7 +78,7 @@ const REQUIRED_HOME = [
   "Clients who stay.",
   "Today's workout on their phone, weights worked out, you one tap away. Free for your athletes.",
   "Bring your programs.",
-  "Excel, Word, PDF, or your export from TrueCoach, TrainHeroic, Trainerize or Everfit.",
+  "Excel, Word or PDF. Switching from another app? Bring your programs with you.",
   "For solo coaches and teams.",
   "One library, one roster, everyone working to your standard.",
   "Coaching is the fun part. Get back to it.",
@@ -96,6 +96,10 @@ for (const s of REQUIRED_HOME) {
 }
 const words = home.split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
 if (words > HOME_MAX_WORDS) failures.push(`${HOME}: ${words} words of copy, more than ${HOME_MAX_WORDS}`);
+// No app-specific importer, so home names no other coaching app (founder, 8 Dec).
+for (const app of ["TrueCoach", "TrainHeroic", "Trainerize", "Everfit"]) {
+  if (new RegExp(app, "i").test(pageText(HOME))) failures.push(`${HOME}: names ${app}`);
+}
 const h1s = (read(HOME) ?? "").match(/<h1\b/g) ?? [];
 if (h1s.length !== 1) failures.push(`${HOME}: expected one h1, found ${h1s.length}`);
 
