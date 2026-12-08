@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-// Visual check of the built home page (dist/), for the home story work.
+// Visual check of the built site (dist/).
 //
-//   pnpm build && node scripts/shoot-home.mjs <out-dir> [label]
+//   pnpm build && node scripts/shoot-home.mjs <out-dir> [label] [path ...]
 //
-// For 390, 820 and 1280 px, light and dark, with reduced motion, it saves the
-// first screen and the full page as PNGs in <out-dir> (never in the repo),
-// named <label>-<width>-<theme>-{top,full}.png, and checks:
+// For each path (default "/"), at 390, 820 and 1280 px, light and dark, with
+// reduced motion, it saves the first screen and the full page as PNGs in
+// <out-dir> (never in the repo), named
+// <label>[-<page>]-<width>-<theme>-{top,full}.png, and checks:
 //   - no horizontal scroll;
 //   - the H1 doesn't overflow and its last line isn't a single word;
 //   - links and buttons in the page are at least 44 px tall (links inside a
@@ -25,6 +26,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const out = process.argv[2];
 const label = process.argv[3] ?? "home";
+const PATHS = process.argv.length > 4 ? process.argv.slice(4) : ["/"];
 if (!out) {
   console.error("usage: node scripts/shoot-home.mjs <out-dir> [label]");
   process.exit(2);
@@ -76,9 +78,11 @@ const notes = [];
 
 const browser = await chromium.launch({ args: ["--disable-dev-shm-usage", "--disable-gpu"] });
 try {
+  for (const pagePath of PATHS) {
   for (const width of WIDTHS) {
     for (const theme of THEMES) {
-      const tag = `${label}-${width}-${theme}`;
+      const slug = pagePath.replace(/^\/|\/$/g, "").replace(/\//g, "-");
+      const tag = `${label}${slug ? `-${slug}` : ""}-${width}-${theme}`;
       const ctx = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 900 }, deviceScaleFactor: 1, colorScheme: theme, reducedMotion: "reduce" });
       // Google Fonts are fetched once with curl (it honours HTTPS_PROXY, which
       // the browser may not reach) and cached; every other outside request
@@ -93,7 +97,7 @@ try {
         }
       });
       const page = await ctx.newPage();
-      await page.goto(`${base}/`, { waitUntil: "load" });
+      await page.goto(`${base}${pagePath}`, { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
       // Lazy images: scroll through once so every frame loads.
       await page.evaluate(async () => {
@@ -175,6 +179,7 @@ try {
       await ctx.close();
     }
   }
+  }
 } finally {
   await browser.close();
   server.close();
@@ -186,4 +191,4 @@ if (failures.length) {
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log(`shoot-home (${label}): ${WIDTHS.length * THEMES.length * 2} shots in ${out}, all checks pass`);
+console.log(`shoot-home (${label}): ${PATHS.length * WIDTHS.length * THEMES.length * 2} shots in ${out}, all checks pass`);

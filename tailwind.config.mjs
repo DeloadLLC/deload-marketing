@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-// Palette A, Sage & clay (founder, 2026-11-06). Every colour is a CSS variable
+// The coach app's palette (sage & cream). Every colour is a CSS variable
 // (src/styles/global.css) so light and dark come from one set of classes.
 const v = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
 
@@ -16,21 +16,19 @@ export default {
         faint: v("faint"),
         rule: v("rule"),
         sage: v("sage"),
-        clay: v("clay"),
+        done: v("done"),
         warn: v("warn"),
       },
-      // Font stacks and the menu shadow live as tokens in src/styles/global.css.
+      // Font stacks live as tokens in src/styles/global.css.
       fontFamily: {
         sans: "var(--font-sans)",
+        display: "var(--font-display)",
         mono: "var(--font-mono)",
         logo: "var(--font-logo)",
       },
-      boxShadow: {
-        menu: "var(--shadow-menu)",
-      },
       maxWidth: {
         prose: "65ch",
-        container: "78rem",
+        container: "72rem",
       },
     },
   },

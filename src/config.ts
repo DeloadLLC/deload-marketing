@@ -10,44 +10,21 @@ const trimmedAppUrl = APP_URL.replace(/\/+$/, "");
 export const SIGN_IN_URL = `${trimmedAppUrl}/sign-in`;
 export const SIGN_UP_URL = `${trimmedAppUrl}/sign-up`;
 
-// Private beta (founder, 2026-10-19): sign-up is by invitation, so every
-// sign-up button is "Join Waitlist" and goes to /beta, whose form feeds the
-// beta list (Admin → Beta invites). PUBLIC_SIGNUP_MODE=open puts the buttons
-// back on the app's sign-up when the beta ends, and every page's copy follows
-// it: in open mode no page mentions the waitlist, /beta and /landing-page
-// forward to sign-up, and prices show (founder, 2026-11-12).
+// Sign-up mode. PUBLIC_SIGNUP_MODE=open (production since 7 Dec 2026): every
+// sign-up button is "Start free trial" and prices show. Otherwise (the
+// default, and CI's first build) the button is "Join Waitlist": the coach
+// app's sign-up page shows its own waitlist form in that mode, so both go to
+// the same address. The site's own waitlist page (/beta) is gone (simple
+// site, 8 Dec 2026); /beta forwards to sign-up.
 export const SIGNUP_MODE: "waitlist" | "open" =
   (import.meta.env.PUBLIC_SIGNUP_MODE as string | undefined)?.trim() === "open" ? "open" : "waitlist";
 export const IS_OPEN = SIGNUP_MODE === "open";
 /** The free trial, the same length everywhere (founder, 2026-11-12). */
 export const TRIAL_DAYS = 14;
 export const TRIAL_LABEL = `Start ${TRIAL_DAYS}-day free trial`;
-const siteBase = (import.meta.env.BASE_URL as string | undefined) ?? "/";
 export const PRIMARY_CTA = IS_OPEN
   ? { label: "Start free trial", href: SIGN_UP_URL }
-  : { label: "Join Waitlist", href: `${siteBase.replace(/\/$/, "")}/beta` };
-
-/** Sentences that differ between the waitlist and open sign-up. */
-export const SIGNUP_COPY = IS_OPEN
-  ? {
-      demoAlternative: { lead: "Rather try it yourself?", link: `Start a ${TRIAL_DAYS}-day free trial.` },
-      closeTail: `or start a ${TRIAL_DAYS}-day free trial.`,
-      individualAccess: `Start with a ${TRIAL_DAYS}-day free trial.`,
-    }
-  : {
-      demoAlternative: { lead: "Rather wait for an invite?", link: "Join the waitlist." },
-      closeTail: "or join the waitlist for the Founders Rate.",
-      individualAccess: "In private beta: join the waitlist and we'll invite you.",
-    };
-
-/**
- * The offer, said once under the hero's button and once in the close
- * (founder, 2026-11-14): a 14-day trial for coaches, athletes free. In
- * waitlist mode the line is the waitlist pitch instead.
- */
-export const OFFER_LINE = IS_OPEN
-  ? `${TRIAL_DAYS}-day free trial. Your athletes use Deload free.`
-  : "Join the waitlist for early access and the Founders Rate. Your athletes use Deload free.";
+  : { label: "Join Waitlist", href: SIGN_UP_URL };
 
 // The app hosts the one copy of the legal pages (they changed with the beta
 // decisions; two copies drifted). The site's /privacy and /terms forward there.
@@ -70,463 +47,17 @@ export const TURNSTILE_SITE_KEY =
   (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined) ?? "";
 
 export const SITE_NAME = "Deload";
-
-// Repositioned per request: lead with "all-in-one" instead of "for serious coaches".
-export const SITE_TAGLINE = "Making Coaching Enjoyable";
+export const SITE_TAGLINE = "Programs in your style, drafted by AI";
 
 export const SITE_DESCRIPTION =
-  "Enjoy coaching again. Deload writes your programs in your style and keeps your athletes on track between sessions. Free for your athletes.";
+  "AI drafts every program in your style. You edit, send, and get your evenings back. Free for your athletes.";
 
-// ---------------------------------------------------------------------------
-// Information architecture / navigation
-// ---------------------------------------------------------------------------
-//
-// The header renders the Features dropdown plus flat links (Why we're
-// different, Pricing, Support). All menu data lives here so a single edit
-// updates the header, the footer, and the dynamically generated detail pages.
-// Pages that aren't live yet ("Coming soon") keep their code but stay out of
-// the menu, the footer and the sitemap, and carry noindex (founder,
-// 2026-11-12): see isLive* and HIDDEN_PATHS below.
-
-export type FeatureStatus = "shipped" | "soon";
-
-export interface FeatureEntry {
-  slug: string;
-  nav: string; // label in the dropdown
-  status: FeatureStatus;
-  menuBlurb: string; // one line under the nav label
-  title: string; // hero headline on the detail page
-  intro: string; // hero sub-paragraph
-  points: string[]; // capability bullets
-  flagship?: boolean;
-}
-
-// Grouped only for the dropdown's column layout (mirrors arketa's mega-menu).
-export const FEATURE_GROUPS: { heading: string; slugs: string[] }[] = [
-  { heading: "Programming", slugs: ["ai-programming", "program-editing", "program-import", "populations"] },
-  { heading: "Roster", slugs: ["roster", "messaging", "check-ins"] },
-  { heading: "Athlete experience", slugs: ["athlete-app", "scheduling"] },
-  { heading: "Business", slugs: ["marketplace", "billing", "analytics", "team", "white-label"] },
+/** Main navigation, header and footer (simple site, 8 Dec 2026). */
+export const NAV = [
+  { label: "Pricing", href: "/pricing" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
-
-export const FEATURES: FeatureEntry[] = [
-  {
-    slug: "ai-programming",
-    nav: "AI-assisted programming",
-    status: "shipped",
-    flagship: true,
-    menuBlurb: "Block-aware first drafts, in minutes instead of evenings.",
-    title: "A full training block for each athlete, drafted for you to edit.",
-    intro:
-      "Deload drafts a block-aware program for the athlete in front of you. You change what you want and assign it.",
-    points: [
-      "A first-draft block for each athlete's sport, level, equipment, training age and constraints.",
-      "Mesocycles, deloads, peaks and tapers that land on the meet or goal date.",
-      "Prescribe by RPE, RIR or %1RM in the same block, and the numbers still add up.",
-      "Powerlifting, weightlifting, hypertrophy, sport-specific and masters programming.",
-    ],
-  },
-  {
-    slug: "program-editing",
-    nav: "Plain-English editing",
-    status: "shipped",
-    menuBlurb: "Edit any block in plain English; downstream weeks adjust.",
-    title: "Plain-English edits that ripple through the block.",
-    intro:
-      "Tell Deload what changed (a tweaked back, a missed week, a meet that moved) and only the affected weeks rewrite.",
-    points: [
-      "Ask the way you'd say it: “drop the deload,” “add RPE targets,” “make Wednesday upper-body focused.”",
-      "Every AI change spelled out.",
-      "Edit sets, reps, RPE, rest, tempo and cues by hand.",
-      "Exercise swaps that keep the intent.",
-      "Move days and exercises around as the week changes.",
-      "Every edit kept and reversible.",
-    ],
-  },
-  {
-    slug: "program-import",
-    nav: "Program import",
-    status: "shipped",
-    menuBlurb: "Bring in the programs you already wrote.",
-    title: "Bring the programs you already have.",
-    intro:
-      "Your best programs already live in a spreadsheet, Word doc or PDF. Bring them in, in your wording, and build on them instead of retyping.",
-    points: [
-      "Import from Excel, Word, PDF or pasted text.",
-      "Weeks, days, sets, reps, loads, RPE, rest, cues and notes come in as you wrote them.",
-      "Supersets and complexes too, for you to check.",
-      "Edit and assign them just like AI-written programs.",
-    ],
-  },
-  {
-    slug: "populations",
-    nav: "Population-specific protocols",
-    status: "shipped",
-    menuBlurb: "Masters athletes and sport-specific prep.",
-    title: "Programming that respects who's actually in front of you.",
-    intro:
-      "Specialist protocols built in, so the program fits the athlete.",
-    points: [
-      "Powerlifting, weightlifting, hypertrophy, and sport-specific prep.",
-      "Masters athletes, bone-density-aware programming, and fall-prevention GPP.",
-      "Each athlete's level, training age, equipment and injuries shape the draft.",
-    ],
-  },
-  {
-    slug: "roster",
-    nav: "Roster management",
-    status: "shipped",
-    menuBlurb: "See who needs you this week.",
-    title: "Triage the roster, don't refresh it.",
-    intro:
-      "Know who needs you this week: new and drifting clients, recent PRs, high-RPE weeks.",
-    points: [
-      "Your whole roster, with who needs you first.",
-      "Each athlete's PRs, RPE trends, check-ins and program changes in one place.",
-      "A heads-up when RPE runs high or an athlete drifts off target.",
-      "Coming soon: suggested swaps when an athlete reports pain or a brutal RPE.",
-      "Each athlete in their own units: lb and mi, or kg and m.",
-    ],
-  },
-  {
-    slug: "messaging",
-    nav: "In-app messaging",
-    status: "shipped",
-    menuBlurb: "Messaging that doesn't live in your texts.",
-    title: "Messaging that doesn't live in your texts.",
-    intro:
-      "Athletes message you about the session in question, so you answer with the context in front of you.",
-    points: [
-      "Every conversation tied to the session or week it's about.",
-      "New athletes get your welcome note automatically.",
-      "Coming soon: an assistant that answers your athletes' “what's my weight today?” questions.",
-    ],
-  },
-  {
-    slug: "check-ins",
-    nav: "Structured check-ins",
-    status: "soon",
-    menuBlurb: "Check-ins that land back in your inbox.",
-    title: "The weekly check-in, structured and in one place.",
-    intro:
-      "Weekly check-ins go out on schedule, so you catch readiness, pain and off-target weeks early.",
-    points: [
-      "Recurring, in the app or by email.",
-      "Ask about readiness, pain and adherence in your own words.",
-      "Answers land where you'll see them and can alert your team.",
-      "Your own intake questions for new athletes.",
-    ],
-  },
-  {
-    slug: "athlete-app",
-    nav: "Athlete app",
-    status: "shipped",
-    menuBlurb: "Today's session and fast logging, on any phone.",
-    title: "An athlete app built around the next set.",
-    intro:
-      "Built around the next set, not streaks. Athletes see today's session, log it in seconds and message you when something's off.",
-    points: [
-      "Works on any phone in the browser; native iOS and Android apps are coming.",
-      "Sets, reps, weight and RPE, with PRs caught automatically.",
-      "Runs, rows, intervals and more log as naturally as barbell work.",
-      "Today's session laid out from warm-up to cool-down.",
-    ],
-  },
-  {
-    slug: "scheduling",
-    nav: "Scheduling & booking",
-    status: "soon",
-    menuBlurb: "Paid 1-on-1 sessions, booked without the back-and-forth.",
-    title: "Booking and scheduling, handled in the same app.",
-    intro:
-      "Paid 1-on-1 sessions, booked without the back-and-forth over text.",
-    points: [
-      "Sell 1-on-1 sessions at your price, length and hours.",
-      "Athletes book and pay through Stripe.",
-      "An AI booking assistant suggests times from your hours and their history.",
-      "One team schedule, with resource and capacity limits.",
-      "Coming soon: a whole week scheduled around recovery for you.",
-    ],
-  },
-  {
-    slug: "marketplace",
-    nav: "Program marketplace",
-    status: "shipped",
-    menuBlurb: "Sell your programs, paid to your own Stripe account.",
-    title: "Sell the programs you're proud of.",
-    intro:
-      "Sell your programs on the Deload marketplace, paid to your own Stripe account.",
-    points: [
-      "Sell any program at the price you choose.",
-      "Buyers pay by card, get the program in their Deload app and join your roster, ready to message or bring on as clients.",
-      "Deload takes 15% of each sale.",
-      "Coming soon: no Deload fee on buyers who come to you through your own link.",
-    ],
-  },
-  {
-    slug: "billing",
-    nav: "Billing & payments",
-    status: "soon",
-    menuBlurb: "Get paid without leaving the app.",
-    title: "Get paid without leaving the app.",
-    intro:
-      "Bill monthly plans, packages and one-off sessions through Stripe, without a second tool.",
-    points: [
-      "Monthly plans and session packages.",
-      "Payment for 1-on-1 sessions and services at booking.",
-      "Invoice one-off charges yourself.",
-      "Revenue and billing reports, exported to CSV or PDF.",
-    ],
-  },
-  {
-    slug: "analytics",
-    nav: "Analytics & reporting",
-    status: "soon",
-    menuBlurb: "Know how the roster and the business are doing.",
-    title: "The numbers that actually tell you something.",
-    intro:
-      "Turn logged sessions and bookings into decisions, without exporting to a spreadsheet.",
-    points: [
-      "This week at a glance: new and drifting clients, recent PRs and auto-adjustments.",
-      "Schedule, revenue, billing and space-use reports.",
-      "Every report exports to CSV or PDF.",
-      "Team-wide numbers: seats, invites, programs, sessions and clients.",
-    ],
-  },
-  {
-    slug: "team",
-    nav: "Team & org",
-    status: "shipped",
-    menuBlurb: "Org-ready when you're not the only coach.",
-    title: "Org-ready when you're not the only coach.",
-    intro:
-      "Add coaches and run the whole team to one standard.",
-    points: [
-      "Add coaches as owners, admins, coaches or viewers.",
-      "A shared protocol library, with room for each coach to adjust.",
-      "Help any coach directly, with every admin action on record.",
-      "Enterprise SSO (SAML / OIDC) and SCIM provisioning.",
-    ],
-  },
-  {
-    slug: "white-label",
-    nav: "White labeling",
-    status: "soon",
-    menuBlurb: "Your brand on the client-facing experience.",
-    title: "Run the client experience under your own brand.",
-    intro:
-      "Your studio's brand on everything your athletes see, with Deload underneath.",
-    points: [
-      "Your logo, colours and name on everything clients see.",
-      "Your own web address for the athlete portal.",
-      "Branded check-in and notification emails.",
-      "A branded native app, coming soon.",
-    ],
-  },
-];
-
-export function getFeature(slug: string): FeatureEntry | undefined {
-  return FEATURES.find((f) => f.slug === slug);
-}
-
-// ---------------------------------------------------------------------------
-// Business types
-// ---------------------------------------------------------------------------
-
-export interface BusinessTypeEntry {
-  slug: string;
-  nav: string;
-  menuBlurb: string;
-  title: string;
-  intro: string;
-  points: string[];
-  // Built, but intentionally held back at launch — surfaced as "Coming soon"
-  // everywhere this tier appears (nav, footer, pricing, detail page).
-  comingSoon?: boolean;
-  cta?: { label: string; href: string };
-}
-
-export const BUSINESS_TYPES: BusinessTypeEntry[] = [
-  {
-    slug: "individual",
-    nav: "Individual coach",
-    menuBlurb: "Solo coaches running their own roster.",
-    title: "Everything a solo coach needs, without the spreadsheet stack.",
-    intro:
-      "Deload does the heavy lifting, so one coach can coach more athletes well and still take Sunday night off.",
-    points: [
-      "First drafts in minutes, not evenings.",
-      "One roster, one inbox, one athlete app, no tool-switching.",
-      SIGNUP_COPY.individualAccess,
-    ],
-    cta: { label: "", href: "" },
-  },
-  {
-    slug: "new-business",
-    nav: "New coaching business",
-    menuBlurb: "Opening or just launched? Start here.",
-    title: "Start your coaching business on the right foundation.",
-    intro:
-      "Going independent or opening your first studio? Deload Foundations pairs the platform with help getting the business off the ground.",
-    points: [
-      "Set up programming, billing, and your athlete app on day one.",
-      "Migrate an existing client list over from a spreadsheet or another tool.",
-      "Guidance on pricing, funding, and operations through Deload Foundations.",
-    ],
-    comingSoon: true,
-    cta: { label: "Explore Deload Foundations", href: "/elevate" },
-  },
-  {
-    slug: "small-enterprise",
-    nav: "Small enterprise",
-    menuBlurb: "Small teams and single-location studios.",
-    title: "A small team that coaches like a big one.",
-    intro:
-      "A handful of coaches, one standard. Programming stays consistent, every athlete is covered, and the admin is off your plate.",
-    points: [
-      "Invite your coaches and share defaults.",
-      "One roster and one schedule for the whole team.",
-      "Shared protocol library so the bar stays high.",
-      "The AI keeps each coach's voice, even on shared standards.",
-    ],
-    comingSoon: true,
-  },
-  {
-    slug: "large-enterprise",
-    nav: "Large enterprise & multi-location",
-    menuBlurb: "Multi-location studios and large rosters.",
-    title: "Multi-location, multi-coach, one source of truth.",
-    intro:
-      "Across several locations and a large roster, consistency and oversight matter as much as speed.",
-    points: [
-      "Org defaults, adjustable per location and per coach.",
-      "Enterprise SSO (SAML / OIDC) and SCIM provisioning.",
-      "Help any coach directly, with every admin action on record.",
-      "See who and what needs attention across every location, in one place.",
-    ],
-    comingSoon: true,
-    cta: { label: "Book a demo", href: "/book-a-demo" },
-  },
-  {
-    slug: "white-label",
-    nav: "White labeling",
-    menuBlurb: "Your brand on the athlete experience.",
-    title: "Run Deload under your own brand.",
-    intro:
-      "The Deload engine under your name, logo, colours and domain, with a fully branded native app on the way.",
-    points: [
-      "Your logo and colours on the athlete portal.",
-      "Your own web address on everything clients see.",
-      "Branded client emails and check-ins.",
-      "Branded native mobile app coming soon.",
-    ],
-    comingSoon: true,
-    cta: { label: "Talk to us", href: "/book-a-demo" },
-  },
-];
-
-export function getBusinessType(slug: string): BusinessTypeEntry | undefined {
-  return BUSINESS_TYPES.find((b) => b.slug === slug);
-}
-
-// ---------------------------------------------------------------------------
-// Resources
-// ---------------------------------------------------------------------------
-
-export interface ResourceEntry {
-  slug: string;
-  nav: string;
-  menuBlurb: string;
-  title: string;
-  intro: string;
-  body?: string[];
-  comingSoon?: boolean;
-}
-
-export const RESOURCES: ResourceEntry[] = [
-  {
-    slug: "starting-your-business",
-    nav: "Starting your business",
-    menuBlurb: "A playbook for launching your coaching business.",
-    title: "Starting your coaching business.",
-    intro:
-      "Pricing, packaging, your first clients and the systems that keep the business from eating your week.",
-    body: [
-      "Your early decisions on pricing, packaging and getting paid set the ceiling on what comes next.",
-      "Deload Foundations (coming soon) will help you build the business around the platform.",
-    ],
-    // Two sentences and a pointer to Foundations, which isn't open yet.
-    comingSoon: true,
-  },
-  {
-    slug: "funding",
-    nav: "Links to funding",
-    menuBlurb: "Financing and funding options for new studios.",
-    title: "Funding your studio or business.",
-    intro:
-      "A space, equipment and your first hire take capital. Here's where to look.",
-    body: [
-      "Small-business loans, equipment financing, studio lenders: there are more options than most first-time owners realise.",
-      "Deload Foundations (coming soon) will connect you with financing partners that fit your stage.",
-    ],
-    comingSoon: true,
-  },
-  {
-    slug: "blog",
-    nav: "Blog",
-    menuBlurb: "Programming, business, and product notes.",
-    title: "The Deload blog.",
-    intro:
-      "Notes on programming, running a coaching business and what we're building.",
-    comingSoon: true,
-  },
-  {
-    slug: "webinars",
-    nav: "Webinars",
-    menuBlurb: "Live and recorded sessions with the team.",
-    title: "Webinars.",
-    intro:
-      "Live and recorded walkthroughs of Deload and growing your business. Schedule coming soon.",
-    comingSoon: true,
-  },
-  {
-    slug: "support",
-    nav: "Support + FAQ",
-    menuBlurb: "Answers, docs, and how to reach us.",
-    title: "Support & FAQ.",
-    intro: "Common questions, plus how to reach a human when you need one.",
-  },
-];
-
-export function getResource(slug: string): ResourceEntry | undefined {
-  return RESOURCES.find((r) => r.slug === slug);
-}
-
-// What the menu, the footer and the sitemap show: live pages only.
-export const isLiveFeature = (f: FeatureEntry) => f.status !== "soon";
-export const isLiveBusinessType = (b: BusinessTypeEntry) => !b.comingSoon;
-export const isLiveResource = (r: ResourceEntry) => !r.comingSoon;
-export const LIVE_FEATURES = FEATURES.filter(isLiveFeature);
-export const LIVE_BUSINESS_TYPES = BUSINESS_TYPES.filter(isLiveBusinessType);
-export const LIVE_RESOURCES = RESOURCES.filter(isLiveResource);
-
-/**
- * Pages that are built but hidden: noindex, and left out of the sitemap
- * (astro.config.mjs reads this list). The business-type and resource index
- * pages are hubs for pages that are mostly not live, so they go too.
- */
-export const HIDDEN_PATHS: string[] = [
-  // With open sign-up the waitlist page only forwards to sign-up.
-  ...(IS_OPEN ? ["/beta"] : []),
-  "/elevate",
-  "/business-types",
-  "/resources",
-  ...FEATURES.filter((f) => !isLiveFeature(f)).map((f) => `/features/${f.slug}`),
-  ...BUSINESS_TYPES.filter((b) => !isLiveBusinessType(b)).map((b) => `/business-types/${b.slug}`),
-  ...RESOURCES.filter((r) => !isLiveResource(r)).map((r) => `/resources/${r.slug}`),
-];
-export const isHiddenPath = (pathname: string) =>
-  HIDDEN_PATHS.includes(pathname.replace(/\/+$/, "") || "/");
 
 // ---------------------------------------------------------------------------
 // Pricing: Individuals vs Teams. Shown with PUBLIC_SHOW_PRICES=1 or open sign-up.
@@ -649,7 +180,7 @@ export const PRICING: {
       name: "Enterprise",
       price: "Custom",
       blurb: "Multi-location groups, franchises and large gyms.",
-      cta: { label: "Book a demo", href: "/book-a-demo" },
+      cta: { label: "Contact us", href: "/contact" },
       features: [
         "Everything in Elite team, plus…",
         "Multi-location management",
@@ -663,7 +194,7 @@ export const PRICING: {
 
 /**
  * The Founders offer (founder, 2026-10-22): what joining the waitlist buys.
- * One source for the hero sub-line, the /beta perks, the /pricing banner and
+ * One source for the /pricing banner and
  * the fine print under each of them. With open sign-up it stays on pricing as
  * a limited offer (founder, 2026-11-12).
  */
@@ -716,13 +247,13 @@ export const BETA_OFFERS: Record<
 > = {
   individuals: { headline: FOUNDERS_OFFER.headline, body: FOUNDERS_OFFER.body, cta: FOUNDERS_OFFER.cta },
   // The team banner is a beta offer; with open sign-up the Enterprise tier's
-  // Book a demo covers multi-location teams.
+  // Contact us covers multi-location teams.
   teams: IS_OPEN
     ? null
     : {
         headline: "Bring your team into the beta: seats are free while it runs",
         body:
-          "Beta coaches can invite their coaches now, and nobody pays for a seat until launch. Running several locations? Book a demo.",
+          "Beta coaches can invite their coaches now, and nobody pays for a seat until launch. Running several locations? Get in touch.",
         cta: { label: "Join the waitlist", href: "" },
       },
 };
@@ -735,76 +266,11 @@ export const BETA_OFFERS: Record<
 export const PAYMENTS_NOTE =
   "Program sales on the marketplace are paid to your own Stripe account, and Deload takes 15% of each sale. Coming soon: billing your own clients through Deload with no Deload fee, and no fee on marketplace buyers who come through your own link.";
 
-// ---------------------------------------------------------------------------
-// Home-page content blocks
-// ---------------------------------------------------------------------------
-
-export const proofPoints = [
-  "Powerlifters, weightlifters, bodybuilders, sport and masters athletes.",
-  "RPE, RIR and percentages in the same program, and the numbers still add up.",
-  "Training blocks, lighter weeks and peaks planned around each athlete.",
-  "Move a day or swap a lift, and the weeks after it follow.",
-  "Change lots of sessions at once.",
-  "Every change is saved and can be undone. You're always the coach.",
-];
-
-// ---------------------------------------------------------------------------
-// Waitlist form (/beta) — posts to deload-backend's /api/public/beta-signup,
-// which saves the signup, puts it on Clerk's waitlist and emails the
-// questionnaire.
-// ---------------------------------------------------------------------------
-
-export const BETA_SIGNUP_ENDPOINT = `${API_BASE_URL.replace(/\/+$/, "")}/api/public/beta-signup`;
-
-// The `value`s must match the backend's BETA_ROSTER_BUCKETS /
-// BETA_COACHING_TYPES (deload-shared); the server drops anything else.
-export const BETA_ROSTER_OPTIONS = [
-  { value: "1-5", label: "1–5 athletes" },
-  { value: "6-20", label: "6–20 athletes" },
-  { value: "21-50", label: "21–50 athletes" },
-  { value: "51-150", label: "51–150 athletes" },
-  { value: "150+", label: "150+ athletes" },
-] as const;
-
-export const BETA_COACHING_TYPE_OPTIONS = [
-  { value: "online", label: "Online / remote" },
-  { value: "in_person", label: "In person" },
-  { value: "hybrid", label: "Hybrid (online + in person)" },
-  { value: "gym_studio", label: "Gym / studio" },
-  { value: "other", label: "Other" },
-] as const;
-
-// Social links, shown after someone joins the waitlist and in the footer.
-// Fill in the real ones here; an empty href is left out.
-export interface SocialLink {
-  label: string;
-  href: string;
-}
-export const SOCIALS: SocialLink[] = [
-  { label: "Instagram", href: "" },
-  { label: "TikTok", href: "" },
-  { label: "YouTube", href: "" },
-  { label: "LinkedIn", href: "" },
-];
-export const ACTIVE_SOCIALS = SOCIALS.filter((s) => s.href.trim() !== "");
-
-// Testimonials are intentionally empty until we have real beta feedback to
-// quote. The UI falls back to a "coming soon" state when this is empty.
-export interface Testimonial {
-  quote: string;
-  name: string;
-  role: string;
-}
-export const testimonials: Testimonial[] = [];
-
+// Pricing's questions, three of them (simple site, 8 Dec 2026).
 export const faqs = [
   {
     q: "Does it really sound like me?",
     a: "It learns from the programs you bring in and the changes you make. The more you use it, the more it writes like you.",
-  },
-  {
-    q: "What about meet preps, injuries and in-season cuts?",
-    a: "Yes. Tell it what's coming up or what's bothering your athlete, in your own words, and it changes the weeks that need it. You approve every change.",
   },
   {
     q: "What do my athletes see?",
@@ -814,10 +280,6 @@ export const faqs = [
     q: IS_OPEN ? "How do I start?" : "How do I get access?",
     a: IS_OPEN
       ? `Sign up and start a ${TRIAL_DAYS}-day free trial. Coaches who join while the Founders Rate runs pay $99/mo for Solo instead of $149, plus 25% off one upgrade. Your athletes use Deload free.`
-      : "Join the waitlist and answer a short questionnaire. We invite coaches in small groups. It's free during the beta, and at launch beta coaches get the Founders Rate (Solo at $99/mo instead of $149) plus 25% off one upgrade.",
-  },
-  {
-    q: "Can I move my roster over from another tool?",
-    a: "Yes: import programs from Excel, Word or PDF and invite athletes by email.",
+      : "Join the waitlist and we'll invite you. It's free during the beta, and at launch beta coaches get the Founders Rate (Solo at $99/mo instead of $149) plus 25% off one upgrade.",
   },
 ];

@@ -2,43 +2,27 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import Wordmark from "../components/Wordmark.astro";
-import { SITE_DESCRIPTION, SITE_TAGLINE, PRIMARY_CTA, isHiddenPath } from "../config";
+import { SITE_DESCRIPTION, SITE_TAGLINE } from "../config";
 
 interface Props {
   title: string;
   description?: string;
   ogImage?: string;
-  // Landing/ad pages use a stripped header (logo + "More info") instead of the
-  // full mega-nav, so the only ways out are the logo and the More-info button.
-  minimalNav?: boolean;
-  // Focused conversion pages (e.g. the beta signup) drop the header CTAs so the
-  // page's own form is the only call to action; the logo remains the way out.
-  hideHeaderCtas?: boolean;
-  // Ad and forwarding pages stay out of search results.
+  // Forwarding and other pages kept out of search.
   noindex?: boolean;
-  // Pages that end on their own closing call to action drop the footer's band.
-  hideFooterCta?: boolean;
 }
 
 const {
   title,
   description = SITE_DESCRIPTION,
   ogImage = "/og-default.png",
-  minimalNav = false,
-  hideHeaderCtas = false,
   noindex = false,
-  hideFooterCta = false,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
-const root = base.replace(/\/$/, "");
 const fullTitle = title === "deload"
   ? `Deload: ${SITE_TAGLINE}`
   : `${title} | Deload`;
-// Pages that aren't live yet stay out of search (founder, 2026-11-12).
-const sitePath = Astro.url.pathname.slice(root.length) || "/";
-const robotsNoindex = noindex || isHiddenPath(sitePath);
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
 const ogImageUrl = new URL(ogImage, Astro.site ?? Astro.url).toString();
 ---
@@ -52,7 +36,7 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? Astro.url).toString();
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="sitemap" href={`${base}sitemap-index.xml`} />
-    <meta name="robots" content={robotsNoindex ? "noindex, follow" : "index, follow"} />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -67,54 +51,21 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? Astro.url).toString();
     <meta name="theme-color" content="#141613" media="(prefers-color-scheme: dark)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" />
+    <!-- Geist for text, Geist Mono for numbers, Inter Tight (650) for headings:
+         the coach app's faces. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&family=Inter+Tight:wght@600..700&display=swap" />
     <!-- Space Grotesk is for the logo only, so only its letters are fetched. -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&text=deload&display=swap" />
-    <script is:inline>document.documentElement.classList.add("js");</script>
   </head>
   <body class="min-h-screen overflow-x-clip bg-bg text-ink antialiased">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-ink focus:px-3 focus:py-2 focus:text-bg"
     >Skip to content</a>
-    {minimalNav ? (
-      <header class="border-b border-rule bg-bg">
-        <div class="wrap flex items-center justify-between gap-4 py-4">
-          <a href={`${root}/`} class="inline-flex min-h-[44px] items-center text-ink" aria-label="deload home">
-            <Wordmark />
-          </a>
-          {!hideHeaderCtas && (
-            <div class="flex items-center gap-2">
-              <a href={`${root}/`} class="btn">More info</a>
-              <a href={PRIMARY_CTA.href} class="btn btn-pri">{PRIMARY_CTA.label}</a>
-            </div>
-          )}
-        </div>
-      </header>
-    ) : (
-      <Header />
-    )}
+    <Header />
     <main id="main">
       <slot />
     </main>
-    <Footer hideCta={hideHeaderCtas || hideFooterCta} />
-    <script is:inline>
-      // Draws the page's few reveal moments (struck tool names, the week rail)
-      // once each, when they scroll into view. Content is visible without it.
-      (function () {
-        var els = document.querySelectorAll("[data-reveal]");
-        if (!els.length) return;
-        if (!("IntersectionObserver" in window)) {
-          els.forEach(function (el) { el.classList.add("is-in"); });
-          return;
-        }
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-          });
-        }, { rootMargin: "0px 0px -12% 0px" });
-        els.forEach(function (el) { io.observe(el); });
-      })();
-    </script>
+    <Footer />
   </body>
 </html>
