@@ -81,7 +81,7 @@ const REQUIRED_HOME = [
   "Excel, Word, PDF, or your export from TrueCoach, TrainHeroic, Trainerize or Everfit.",
   "For solo coaches and teams.",
   "One library, one roster, everyone working to your standard.",
-  "Coaching is the good part. Get back to it.",
+  "Coaching is the fun part. Get back to it.",
   CTA,
 ];
 const HOME_MAX_WORDS = 160;
@@ -132,6 +132,12 @@ for (const s of [
   "It learns from the programs you bring in and the changes you make. The more you use it, the more it writes like you.",
   "Today's workout with the weights worked out, a quick way to log it, their progress, and messages with you.",
 ]) if (!pricing.includes(s)) failures.push(`${PRICING}: missing FAQ answer "${s}"`);
+
+// The marketplace fee is live (0% own link, 15% Deload's buyers): never "coming soon".
+if (open) {
+  if (!pricing.includes("0% Deload fee on buyers from your own link, 15% on buyers Deload brings you.")) failures.push(`${PRICING}: missing the live marketplace fee line`);
+}
+if (/Coming soon[^.]*own link/i.test(pricing)) failures.push(`${PRICING}: the own-link fee is live, not coming soon`);
 
 // (d) Removed pages are redirects; the nav and the sitemap name only what's left.
 const REDIRECTS = {

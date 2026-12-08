@@ -259,12 +259,14 @@ export const BETA_OFFERS: Record<
 };
 
 /**
- * Payments note under the tier cards. Client billing is switched off for every
- * account and buyer attribution isn't live, so both are "coming soon"
- * (founder, 2026-11-12).
+ * Payments note under the tier cards. The marketplace fee is live on
+ * production, decided by the server at checkout (deload-backend
+ * src/lib/marketplaceAttribution.ts): 0% when the buyer came through the
+ * seller's share link (?ref=) within 30 days and didn't visit Deload's own
+ * marketplace in the 30 days before checkout; otherwise 15%.
  */
 export const PAYMENTS_NOTE =
-  "Program sales on the marketplace are paid to your own Stripe account, and Deload takes 15% of each sale. Coming soon: billing your own clients through Deload with no Deload fee, and no fee on marketplace buyers who come through your own link.";
+  "Sell your programs, paid straight to your own Stripe account: 0% Deload fee on buyers from your own link, 15% on buyers Deload brings you. A buyer counts as yours if they came through your link in the last 30 days and didn't browse Deload's marketplace in that time.";
 
 // Pricing's questions, three of them (simple site, 8 Dec 2026).
 export const faqs = [

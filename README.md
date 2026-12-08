@@ -44,8 +44,9 @@ The pages the simple site removed (`/why`, `/elevate`, `/features/*`,
 `/business-types/*`, `/resources/*`, `/book-a-demo`) are permanent redirects
 in `astro.config.mjs` (`redirects`). The site is static files behind nginx,
 so Astro writes each as a page with an instant meta refresh, a canonical
-link and noindex. A true HTTP 301 needs the same list in the box's nginx
-config, which isn't in this repo.
+link and noindex. For true HTTP 301s, `docs/nginx-redirects.conf` has the
+same map as nginx `location` blocks to paste into each box's server block
+(the nginx config isn't in this repo); the Astro pages stay as a fallback.
 
 ## Sign-up mode
 
