@@ -27,13 +27,12 @@ pnpm run typecheck
 
 ## Routes
 
-`/`, `/why`, `/features` (+ one page per feature), `/business-types`
-(+ one per type), `/resources` (+ one per resource), `/pricing`, `/beta`
-(Join Waitlist), `/book-a-demo`, `/elevate` (Deload Foundations, coming soon),
-`/about`, `/contact`, `/landing-page` (ad page, not indexed).
+The simple site (8 Dec 2026): `/` (Home), `/pricing`, `/about`, `/contact`,
+and `/delete-account`.
 
 `/privacy` and `/terms` forward to the app's legal pages
 (`PUBLIC_APP_URL/privacy`, `/terms`), which are the one maintained copy.
+`/beta` and `/landing-page` forward to the app's sign-up.
 
 `/delete-account` is the account deletion page the app stores link (Google
 Play asks for one): how to delete in Deload Athlete and Deload Coach, and
@@ -41,39 +40,32 @@ what's deleted and kept, from the backend's erase and the privacy page. The
 footer links it beside Privacy. After `pnpm build`,
 `node scripts/check-delete-account.mjs` checks its copy and the footer link.
 
-## Private beta (2026-10-19)
+The pages the simple site removed (`/why`, `/elevate`, `/features/*`,
+`/business-types/*`, `/resources/*`, `/book-a-demo`) are permanent redirects
+in `astro.config.mjs` (`redirects`). The site is static files behind nginx,
+so Astro writes each as a page with an instant meta refresh, a canonical
+link and noindex. For true HTTP 301s, `docs/nginx-redirects.conf` has the
+same map as nginx `location` blocks to paste into each box's server block
+(the nginx config isn't in this repo); the Astro pages stay as a fallback.
 
-- Every sign-up button reads **Join Waitlist** and goes to `/beta`. Its form
-  posts to the backend's `/api/public/beta-signup`, which saves the signup
-  (Admin → Beta invites), puts it on Clerk's waitlist and emails the
-  questionnaire. `PUBLIC_SIGNUP_MODE=open` turns the buttons into
-  "Start free trial" → the app's sign-up, and every page's copy follows it
-  (`IS_OPEN`, `SIGNUP_COPY`, `FOUNDERS_OFFER` in `src/config.ts`): no page
-  says "waitlist", the trial is 14 days (`TRIAL_DAYS`), prices show, and
-  `/beta` and `/landing-page` forward to sign-up.
-- `/pricing` shows "Pricing opens after the private beta". The tier data in
-  `src/config.ts` is kept; `PUBLIC_SHOW_PRICES=1` (or open sign-up) shows it.
-- Features that are switched off for the beta (scheduling, client billing,
-  reports, check-ins, white label) are `status: "soon"` in `src/config.ts`;
-  business types and resources use `comingSoon`. Those pages, the hub pages
-  `/business-types` and `/resources`, and `/elevate` are built but kept out
-  of the menu, the footer and the sitemap, with noindex (`HIDDEN_PATHS`).
-- The backend must allow this site's origin: `ALLOWED_ORIGINS` includes
-  `https://deloadapp.io` (and `www`).
+## Sign-up mode
+
+`PUBLIC_SIGNUP_MODE=open` (production since 7 Dec 2026): every sign-up
+button reads "Start free trial" and goes to the app's sign-up; prices show.
+Otherwise the button reads "Join Waitlist" and goes to the same address,
+where the coach app shows its waitlist form; `/pricing` shows "Pricing opens
+after the private beta" unless `PUBLIC_SHOW_PRICES=1`.
+
+## Checks
+
+After `pnpm build`: `node scripts/check-home-copy.mjs` (add `--open` for an
+open-mode build) pins the home copy, the redirects, the nav and the sitemap;
+`node scripts/check-delete-account.mjs` checks the deletion page. CI runs
+both. `node scripts/shoot-home.mjs <out-dir> [label] [path ...]` takes
+screenshots at 390/820/1280, light and dark, and checks overflow and targets.
 
 A sitemap is produced at build time (`/sitemap-index.xml`) by
 `@astrojs/sitemap`. `public/robots.txt` allows all crawlers and points at it.
-
-## Where to swap real copy in later
-
-- `src/config.ts` — `absorbed`, `proofPoints`, and `faqs` arrays are mirrored
-  from `artifacts/coach-ui/src/pages/home.tsx`. When the source-of-truth copy
-  there changes, update this file too (do **not** import from `coach-ui`).
-- `src/pages/index.astro` — social-proof block is a placeholder. Swap in real
-  coach quotes when we have them; the `TODO` marks the spot.
-- `src/pages/about.astro` — founder bio + portrait are placeholders.
-- `src/pages/contact.astro` — form is non-functional. Wire to Formspree /
-  Resend / our own endpoint per the deferred follow-up task.
 
 ## Env contract
 
@@ -81,7 +73,7 @@ A sitemap is produced at build time (`/sitemap-index.xml`) by
 | ----------------- | ---------------------------- | --------------------------------------------- |
 | `PUBLIC_APP_URL`  | `https://app.deloadapp.io`   | Where Log in and app links point.             |
 | `PUBLIC_SITE_URL` | `https://deloadapp.io`       | Canonical site URL used for OG + sitemap.     |
-| `PUBLIC_API_BASE_URL` | `https://app.deloadapp.io` | Where the forms post (waitlist, contact, demo). |
+| `PUBLIC_API_BASE_URL` | `https://app.deloadapp.io` | Where the contact form posts. |
 | `PUBLIC_SIGNUP_MODE` | `waitlist`                | `open` when sign-up opens to everyone.        |
 | `PUBLIC_SHOW_PRICES` | unset                     | `1` shows the pricing tiers (always on with open sign-up). |
 | `PORT`            | `4321`                       | Dev/preview server port (set by the workflow). |

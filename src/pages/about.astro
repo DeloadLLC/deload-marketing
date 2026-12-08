@@ -1,39 +1,29 @@
 ---
+// About, on the simple site's diet (8 Dec 2026): who built Deload and why,
+// in the founder's facts and words, short.
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
+import { PRIMARY_CTA } from "../config";
 ---
 <Layout
   title="About"
-  description="Deload is built by people who've written programs at 11pm and rewritten them by 7am. We're trying to give coaches their time back without taking the craft out of coaching."
+  description="Deload is built by a coach who wrote programs at 11pm and rewrote them by 7am. It gives coaches their evenings back without taking the craft out of coaching."
 >
-  <PageHero
-    title="Giving coaches their time back without taking the craft out of coaching."
-    intro="One app for the whole coaching job: programming, roster, messages and the athlete's phone."
-    wide
-  />
+  <PageHero title="Built by a coach who needed it." />
 
-  <section class="wrap pb-24">
-    <div class="grid gap-12 border-t border-rule pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16">
+  <section class="wrap pb-20 md:pb-28">
+    <div class="grid gap-10 border-t border-rule pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-16">
       <div>
-        <p class="text-[1.75rem] font-semibold leading-tight tracking-[-0.03em] text-ink">Derek Miranda</p>
-        <p class="mt-1 text-muted">Founder, Coach &amp; Athlete</p>
-        <p class="mt-6 max-w-[42ch] text-muted">
-          Two-plus years at Equinox, Precision Nutrition certified, then on my own with Sportslab NYC and Fitness360NYC, programming for gen-pop and weight-loss clients through marathoners, powerlifters and weightlifters.
-        </p>
+        <p class="font-display text-[1.375rem] font-[650] tracking-[-0.03em] text-ink">Derek Miranda</p>
+        <p class="mt-1 text-muted">Founder, coach and athlete</p>
       </div>
-      <div class="max-w-[62ch] space-y-6 text-[1.1875rem] leading-relaxed text-ink">
-        <p class="text-[clamp(1.5rem,1.2rem+1vw,1.875rem)] font-medium leading-snug tracking-[-0.02em]">
-          Deload started with my own roster. AI is powerful when the person driving it knows the craft, so I tried automating my programming, and it worked.
-        </p>
-        <p>
-          The hard part was turning the draft into something you can run on the gym floor. That took an enormous amount of work.
-        </p>
-        <p>
-          I think AI built for one niche is where this is heading. Coach burnout is high; if Deload takes that weight off and helps coaches' businesses grow, it's worth building.
-        </p>
-        <p>
-          Deload is opinionated on purpose: it programs the way I'd program, edits the way I'd edit, and stays out of the way.
-        </p>
+      <div class="max-w-[60ch] space-y-5 text-[1.0625rem] leading-relaxed text-ink">
+        <p>I coached at Equinox, then on my own with Sportslab NYC and Fitness360NYC, from weight-loss clients to marathoners and powerlifters.</p>
+        <p>For years I wrote programs at 11pm and rewrote them by 7am. I tried AI on my own programming and it worked. Turning that draft into something you can run on the gym floor took an enormous amount of work. That work is Deload.</p>
+        <p>Deload programs the way I'd program and edits the way I'd edit. You're always the coach.</p>
+        <div class="pt-3">
+          <a href={PRIMARY_CTA.href} class="btn btn-pri btn-lg">{PRIMARY_CTA.label}</a>
+        </div>
       </div>
     </div>
   </section>

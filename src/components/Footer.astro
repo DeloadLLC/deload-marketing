@@ -1,104 +1,33 @@
 ---
+// The footer: the logo, the same three links and Sign in, then the legal
+// row. Delete your account sits beside Privacy: the app stores link it
+// (Task 41; scripts/check-delete-account.mjs checks it on every page).
 import Wordmark from "./Wordmark.astro";
-import {
-  LIVE_FEATURES,
-  SIGN_IN_URL,
-  PRIMARY_CTA,
-  PRIVACY_URL,
-  TERMS_URL,
-} from "../config";
+import { NAV, SIGN_IN_URL, PRIVACY_URL, TERMS_URL } from "../config";
 
-interface Props {
-  // Pages whose own form or closing band is the call to action hide the
-  // footer's sign-up band.
-  hideCta?: boolean;
-}
-const { hideCta = false } = Astro.props;
-
-const base = import.meta.env.BASE_URL;
-const root = base.replace(/\/$/, "");
-const link = (href: string) =>
-  href.startsWith("http") ? href : `${root}${href}`;
+const root = import.meta.env.BASE_URL.replace(/\/$/, "");
+const link = (href: string) => (href.startsWith("http") ? href : `${root}${href}`);
 const year = new Date().getFullYear();
 
-// Keep the footer feature list tight: the most marketable live surfaces.
-// Pages that aren't live yet (business types, most resources, Deload
-// Foundations) stay out of the footer (founder, 2026-11-12).
-const footerFeatures = LIVE_FEATURES.filter((f) =>
-  ["ai-programming", "program-editing", "program-import", "roster", "athlete-app", "marketplace"].includes(f.slug),
-);
-
-const company = [
-  { label: "Why we’re different", href: "/why" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "About", href: "/about" },
-  { label: "Book a demo", href: "/book-a-demo" },
-  { label: "Support and FAQ", href: "/resources/support" },
-  { label: "Contact", href: "/contact" },
-];
-
-// Delete your account sits beside Privacy: the app stores link it (Task 41).
 const legal = [
   { label: "Privacy", href: PRIVACY_URL },
   { label: "Delete your account", href: "/delete-account" },
   { label: "Terms", href: TERMS_URL },
 ];
-const colHead = "mb-4 text-[0.8125rem] font-medium text-ink";
-const colList = "text-[0.9375rem] text-muted";
-// Every footer link is a 44px target.
-const colLink = "inline-flex min-h-[44px] min-w-[44px] items-center transition-colors hover:text-ink";
+const a = "inline-flex min-h-[44px] items-center transition-colors hover:text-ink";
 ---
-<footer class="border-t border-rule bg-bg">
-  {!hideCta && (
-    <div class="border-b border-rule">
-      <div class="wrap flex flex-col items-start gap-6 py-14 md:flex-row md:items-end md:justify-between md:py-16">
-        <p class="h2 max-w-[22ch] text-ink">
-          Give the programming, the roster, and the admin to one app.
-        </p>
-        <div class="flex flex-wrap gap-2">
-          <a href={PRIMARY_CTA.href} class="btn btn-pri btn-lg">{PRIMARY_CTA.label}</a>
-        </div>
-      </div>
-    </div>
-  )}
-
-  <div class="wrap grid grid-cols-1 gap-x-6 gap-y-10 py-14 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr]">
-    <div class="sm:col-span-2 md:col-span-1">
-      <a href={link("/")} aria-label="deload home" class="inline-flex min-h-[44px] items-center text-ink"><Wordmark /></a>
-      <p class="mt-4 max-w-[30ch] text-[0.9375rem] text-muted">
-        The all-in-one AI coaching platform for coaches who write their own training.
-      </p>
-    </div>
-
-    <div>
-      <p class={colHead}>Features</p>
-      <ul class={colList}>
-        {footerFeatures.map((f) => (
-          <li><a class={colLink} href={link(`/features/${f.slug}`)}>{f.nav}</a></li>
-        ))}
-        <li><a class={colLink} href={link("/features")}>All features</a></li>
-      </ul>
-    </div>
-
-    <div>
-      <p class={colHead}>Company</p>
-      <ul class={colList}>
-        {company.map((c) => (
-          <li><a class={colLink} href={link(c.href)}>{c.label}</a></li>
-        ))}
-        <li><a class={colLink} href={SIGN_IN_URL}>Sign in</a></li>
-      </ul>
-    </div>
+<footer class="border-t border-rule">
+  <div class="wrap flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
+    <a href={link("/")} aria-label="Deload home" class="inline-flex min-h-[44px] items-center text-ink"><Wordmark size={24} /></a>
+    <nav class="flex flex-wrap gap-x-6 text-[0.9375rem] text-muted" aria-label="Footer">
+      {NAV.map((n) => <a class={a} href={link(n.href)}>{n.label}</a>)}
+      <a class={a} href={SIGN_IN_URL}>Sign in</a>
+    </nav>
   </div>
-
-  <div class="border-t border-rule">
-    <div class="wrap flex flex-col gap-3 py-6 text-[0.8125rem] text-muted md:flex-row md:items-center md:justify-between">
-      <span>&copy; <span class="num">{year}</span> Deload.</span>
-      <nav class="flex flex-wrap items-center gap-x-6 gap-y-2" aria-label="Legal">
-        {legal.map((l) => (
-          <a class={colLink} href={link(l.href)}>{l.label}</a>
-        ))}
-      </nav>
-    </div>
+  <div class="wrap flex flex-col gap-2 border-t border-rule py-5 text-[0.8125rem] text-muted md:flex-row md:items-center md:justify-between">
+    <span>&copy; <span class="num">{year}</span> Deload LLC</span>
+    <nav class="flex flex-wrap gap-x-6" aria-label="Legal">
+      {legal.map((l) => <a class={a} href={link(l.href)}>{l.label}</a>)}
+    </nav>
   </div>
 </footer>

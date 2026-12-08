@@ -1,24 +1,26 @@
 ---
+// Contact, on the simple site's diet (8 Dec 2026): one line and the form,
+// which posts to the backend's /api/public/contact.
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import { API_BASE_URL, TURNSTILE_SITE_KEY } from "../config";
 ---
 <Layout
   title="Contact"
-  description="Questions, feedback, or a feature in mind? Send us a note."
+  description="Questions about Deload, your team, or moving your programs over? Send us a note."
 >
   <PageHero
-    title="Tell us about your roster."
-    intro="Questions, or a feature in mind? Drop us a line."
+    title="Talk to us."
+    intro="Questions, a team to bring over, or something you'd like Deload to do? Send a note and we'll get back to you."
   />
 
-  <section class="wrap pb-24">
+  <section class="wrap pb-20 md:pb-28">
     <div class="max-w-2xl">
       <form
         id="contact-form"
         data-endpoint={`${API_BASE_URL.replace(/\/$/, "")}/api/public/contact`}
         data-turnstile-sitekey={TURNSTILE_SITE_KEY}
-        class="space-y-5 rounded-[20px] border border-rule bg-surface p-6 md:p-8"
+        class="space-y-5 rounded-[12px] border border-rule bg-surface p-5 md:p-8"
         novalidate
       >
         <div class="grid gap-5 md:grid-cols-2">
@@ -212,7 +214,7 @@ import { API_BASE_URL, TURNSTILE_SITE_KEY } from "../config";
           if (res.ok) {
             form.reset();
             status.textContent = "Thanks, your message is in. We'll be in touch soon.";
-            status.className = "text-sm text-emerald-700";
+            status.className = "text-sm text-done";
           } else {
             let detail = "";
             try {
