@@ -78,7 +78,7 @@ const REQUIRED_HOME = [
   "Clients who stay.",
   "Today's workout on their phone, weights worked out, you one tap away. Free for your athletes.",
   "Bring your programs.",
-  "Excel, Word or PDF. Switching from another app? Bring your programs with you.",
+  "Excel, Word, PDF or pasted text. Switching apps? If you can print it or copy it, you can bring it.",
   "For solo coaches and teams.",
   "One library, one roster, everyone working to your standard.",
   "Coaching is the fun part. Get back to it.",
@@ -112,6 +112,7 @@ const GONE = [
   /Clients who feel coached stay\./,
   /Get your Sunday back/,
   /fun part again/,
+  /Bring your programs with you\./,
 ];
 for (const rel of [HOME, PRICING, ABOUT, CONTACT]) {
   const html = read(rel) ?? "";
@@ -121,7 +122,11 @@ for (const rel of [HOME, PRICING, ABOUT, CONTACT]) {
 // (c) House words, and nothing that isn't live (CLAUDE.md: don't market the
 // AI coach or the Discoverable fee until they ship).
 const BANNED = ["seamless", "unlock", "supercharge", "effortless", "leverage", "game-changer", "game changer"];
-const NEVER = [/scheduling/i, /\bbooking/i, /discoverable/i, /\bAI coach\b/i, /leads inbox/i, /\$19\.99/];
+const NEVER = [/scheduling/i, /\bbooking/i, /discoverable/i, /\bAI coach\b/i, /leads inbox/i, /\$19\.99/,
+  // Import is programs only (Excel, Word, PDF, CSV, a Sheets link, pasted
+  // text). No connector, and no import of clients, history or messages from
+  // another app (IMPORTSCOPE, founder 9 Dec).
+  /one[- ]click/i, /\bany (tool|app)\b/i, /\b(import|bring|move) (over )?(your )?(clients|athletes|history|messages)\b/i];
 for (const rel of [HOME, PRICING, ABOUT, CONTACT]) {
   const text = pageText(rel);
   for (const w of BANNED) if (new RegExp(`\\b${w}`, "i").test(text)) failures.push(`${rel}: banned word "${w}"`);
