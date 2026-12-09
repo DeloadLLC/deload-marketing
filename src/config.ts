@@ -112,7 +112,7 @@ export const PRICING: {
         "AI program generation and editing in plain English",
         "Full edit history on every program",
         "Athlete app and messaging",
-        "Program import from Excel, Word or PDF",
+        "Program import from Excel, Word, PDF, CSV, a Google Sheets link or pasted text",
       ],
     },
     {

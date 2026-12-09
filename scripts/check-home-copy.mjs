@@ -78,7 +78,7 @@ const REQUIRED_HOME = [
   "Clients who stay.",
   "Today's workout on their phone, weights worked out, you one tap away. Free for your athletes.",
   "Bring your programs.",
-  "Excel, Word or PDF. Switching from another app? Bring your programs with you.",
+  "Excel, Word, PDF or pasted text. Switching apps? If you can print it or copy it, you can bring it.",
   "For solo coaches and teams.",
   "One library, one roster, everyone working to your standard.",
   "Coaching is the fun part. Get back to it.",
@@ -96,9 +96,13 @@ for (const s of REQUIRED_HOME) {
 }
 const words = home.split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
 if (words > HOME_MAX_WORDS) failures.push(`${HOME}: ${words} words of copy, more than ${HOME_MAX_WORDS}`);
-// No app-specific importer, so home names no other coaching app (founder, 8 Dec).
-for (const app of ["TrueCoach", "TrainHeroic", "Trainerize", "Everfit"]) {
-  if (new RegExp(app, "i").test(pageText(HOME))) failures.push(`${HOME}: names ${app}`);
+// No competitor names in public copy (founder, 2026-11-12; no app-specific
+// importer, 8 Dec): checked on every page with copy, not only home.
+for (const rel of [HOME, PRICING, ABOUT, CONTACT, "delete-account/index.html"]) {
+  const text = pageText(rel);
+  for (const app of ["TrueCoach", "TrainHeroic", "Trainerize", "Everfit"]) {
+    if (new RegExp(app, "i").test(text)) failures.push(`${rel}: names ${app}`);
+  }
 }
 const h1s = (read(HOME) ?? "").match(/<h1\b/g) ?? [];
 if (h1s.length !== 1) failures.push(`${HOME}: expected one h1, found ${h1s.length}`);
@@ -112,6 +116,7 @@ const GONE = [
   /Clients who feel coached stay\./,
   /Get your Sunday back/,
   /fun part again/,
+  /Bring your programs with you\./,
 ];
 for (const rel of [HOME, PRICING, ABOUT, CONTACT]) {
   const html = read(rel) ?? "";
@@ -121,7 +126,44 @@ for (const rel of [HOME, PRICING, ABOUT, CONTACT]) {
 // (c) House words, and nothing that isn't live (CLAUDE.md: don't market the
 // AI coach or the Discoverable fee until they ship).
 const BANNED = ["seamless", "unlock", "supercharge", "effortless", "leverage", "game-changer", "game changer"];
-const NEVER = [/scheduling/i, /\bbooking/i, /discoverable/i, /\bAI coach\b/i, /leads inbox/i, /\$19\.99/];
+// Import is programs only (Excel, Word, PDF, CSV, a Sheets link, pasted
+// text). No connector, and no import of clients, a roster, history or
+// messages from another app (IMPORTSCOPE, founder 9 Dec).
+const IMPORT_OVERCLAIMS = [
+  /\b(one|1)[- ]click\b/i,
+  /\bany (other )?(coaching |fitness |training )?(tools?|apps?|platforms?|software)\b/i,
+  /\b(migrat|import|bring|mov|transfer|switch)\w*\s+(over\s+)?(all\s+)?(of\s+)?(your\s+|their\s+|the\s+)?(existing\s+|current\s+|whole\s+)?(clients?|athletes?|client\s+list|roster|(workout\s+|training\s+|logged\s+)?(history|logs)|messages|chats?|PRs)\b/i,
+];
+const NEVER = [/scheduling/i, /\bbooking/i, /discoverable/i, /\bAI coach\b/i, /leads inbox/i, /\$19\.99/, ...IMPORT_OVERCLAIMS];
+// Self-test: the overclaims are caught, and the true copy isn't.
+const overclaims = (t) => IMPORT_OVERCLAIMS.some((re) => re.test(t));
+for (const bad of [
+  "Migrate your clients",
+  "Importing clients",
+  "Bring your client list",
+  "Import your roster",
+  "Import your workout history",
+  "Import your workout logs",
+  "Import your training logs",
+  "Bring your athletes over from any other app",
+  "any other app",
+  "Works with any coaching app",
+  "1-click import",
+  "One-click import",
+  "Move over your clients and their logs",
+]) if (!overclaims(bad)) failures.push(`self-test: the import check misses "${bad}"`);
+for (const good of [
+  "Excel, Word, PDF or pasted text. Switching apps? If you can print it or copy it, you can bring it.",
+  "Program import from Excel, Word, PDF, CSV, a Google Sheets link or pasted text",
+  "Bring your programs.",
+  "Bring your team into the beta: seats are free while it runs",
+  "Questions, a team to bring over, or something you'd like Deload to do?",
+  "Questions about Deload, your team, or moving your programs over? Send us a note.",
+  "It learns from the programs you bring in and the changes you make.",
+  "Today's workout on their phone, weights worked out, you one tap away. Free for your athletes.",
+  "One library, one roster, everyone working to your standard.",
+  "Roster triage + automations",
+]) if (overclaims(good)) failures.push(`self-test: the import check trips on true copy "${good}"`);
 for (const rel of [HOME, PRICING, ABOUT, CONTACT]) {
   const text = pageText(rel);
   for (const w of BANNED) if (new RegExp(`\\b${w}`, "i").test(text)) failures.push(`${rel}: banned word "${w}"`);
