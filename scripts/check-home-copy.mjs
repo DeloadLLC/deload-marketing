@@ -132,7 +132,7 @@ const BANNED = ["seamless", "unlock", "supercharge", "effortless", "leverage", "
 const IMPORT_OVERCLAIMS = [
   /\b(one|1)[- ]click\b/i,
   /\bany (other )?(coaching |fitness |training )?(tools?|apps?|platforms?|software)\b/i,
-  /\b(migrat|import|bring|mov|transfer|switch)\w*\s+(over\s+)?(all\s+)?(of\s+)?(your\s+|their\s+|the\s+)?(existing\s+|current\s+|whole\s+)?(clients?|athletes?|client\s+list|roster|(workout\s+|training\s+|logged\s+)?history|logs|messages|chats?|PRs)\b/i,
+  /\b(migrat|import|bring|mov|transfer|switch)\w*\s+(over\s+)?(all\s+)?(of\s+)?(your\s+|their\s+|the\s+)?(existing\s+|current\s+|whole\s+)?(clients?|athletes?|client\s+list|roster|(workout\s+|training\s+|logged\s+)?(history|logs)|messages|chats?|PRs)\b/i,
 ];
 const NEVER = [/scheduling/i, /\bbooking/i, /discoverable/i, /\bAI coach\b/i, /leads inbox/i, /\$19\.99/, ...IMPORT_OVERCLAIMS];
 // Self-test: the overclaims are caught, and the true copy isn't.
@@ -143,6 +143,8 @@ for (const bad of [
   "Bring your client list",
   "Import your roster",
   "Import your workout history",
+  "Import your workout logs",
+  "Import your training logs",
   "Bring your athletes over from any other app",
   "any other app",
   "Works with any coaching app",
