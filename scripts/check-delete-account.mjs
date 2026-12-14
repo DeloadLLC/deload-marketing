@@ -86,7 +86,7 @@ const REQUIRED = [
 ];
 for (const s of REQUIRED) if (!main.includes(s)) failures.push(`${PAGE}: missing "${s}"`);
 if (/other coaches belong to/.test(main)) failures.push(`${PAGE}: "other coaches" is narrower than the rule (any other member blocks the erase)`);
-if (!/href="mailto:privacy@deloadapp\.io/.test(html)) failures.push(`${PAGE}: no mailto link to privacy@deloadapp.io`);
+if (!/href="mailto:privacy@deloadapp\.io["?]/.test(html)) failures.push(`${PAGE}: no mailto link to privacy@deloadapp.io`);
 if (/deloadfit\.com/.test(html)) failures.push(`${PAGE}: names the general support address; deletion goes to privacy@deloadapp.io`);
 if (!/<title>Delete your account \| Deload<\/title>/.test(html)) failures.push(`${PAGE}: the title isn't "Delete your account | Deload"`);
 if (/name="robots" content="noindex/.test(html)) failures.push(`${PAGE}: must be indexable (it's the URL the stores link)`);
