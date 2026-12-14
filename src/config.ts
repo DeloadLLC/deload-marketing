@@ -33,9 +33,12 @@ export const TERMS_URL = `${trimmedAppUrl}/terms`;
 
 // Account deletion (/delete-account, the page the app stores link; native
 // apps plan Task 41). Athletes can delete on the web too: the athlete app's
-// Profile, under Your data. The support address is the founder's (28 Nov).
+// Profile, under Your data. Deletion requests and privacy questions go to the
+// privacy contact (founder, 8 Dec; the coach web's and the apps' privacy
+// docs use it for deletion too). SUPPORT_EMAIL is for general support.
 export const ATHLETE_PROFILE_URL = `${trimmedAppUrl}/athlete-ui/profile`;
 export const SUPPORT_EMAIL = "deload@deloadfit.com";
+export const PRIVACY_EMAIL = "privacy@deloadapp.io";
 
 // Prices stay hidden during the private beta (founder, 2026-10-19). The tier
 // data below is kept for when they're published: PUBLIC_SHOW_PRICES=1. Open
